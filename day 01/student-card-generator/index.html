@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Profile Generator</h1>
+            <p>Create your custom student card in seconds.</p>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="name">Student Name</label>
+                        <input type="text" id="name" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stream">Stream/Major</label>
+                        <input type="text" id="stream" placeholder="e.g. Computer Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bio">Short Bio</label>
+                        <textarea id="bio" rows="3" placeholder="Tell us about yourself..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Your Profile Picture</label>
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="fa-solid fa-camera"></i>
+                            <p>Click to select a photo</p>
+                            <input type="file" id="photo" accept="image/*" hidden>
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="generateBtn" class="primary-action">Preview Changes</button>
+                </form>
+            </section>
+
+            <section class="card-section">
+                <div class="card-container-inner">
+                    <div id="cardPreview" class="profile-card">
+                        <div class="profile-image-container">
+                            <img id="cardPhoto" src="https://images.unsplash.com/photo-1544168190-79c17527004f?auto=format&fit=crop&q=80&w=500" alt="Student Profile Photo">
+                        </div>
+                        <div class="card-details">
+                            <h2 id="cardName">Student Name</h2>
+                            <p class="card-stream" id="cardStream">Major/Stream</p>
+                            <div class="card-divider"></div>
+                            <p class="card-bio" id="cardBio">Your short bio will appear here once you fill out the form.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="downloadBtn" class="download-mini">
+                        <i class="fa-solid fa-download"></i> Save Card
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
